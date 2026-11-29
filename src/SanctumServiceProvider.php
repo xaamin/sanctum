@@ -2,6 +2,7 @@
 
 namespace Laravel\Sanctum;
 
+use Closure;
 use Illuminate\Auth\RequestGuard;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\ServiceProvider;
@@ -71,9 +72,13 @@ class SanctumServiceProvider extends ServiceProvider
      */
     protected function configureGuard()
     {
-        Auth::resolved(function ($auth) {
-            $auth->extend('sanctum', function ($app, $name, array $config) use ($auth) {
-                return tap($this->createGuard($auth, $config), function ($guard) {
+        // Laravel 13 rebinds extend() callbacks to the AuthManager, so $this
+        // can't be used inside them to reach the service provider.
+        $createGuard = Closure::fromCallable([$this, 'createGuard']);
+
+        Auth::resolved(function ($auth) use ($createGuard) {
+            $auth->extend('sanctum', function ($app, $name, array $config) use ($auth, $createGuard) {
+                return tap($createGuard($auth, $config), function ($guard) {
                     app()->refresh('request', $guard, 'setRequest');
                 });
             });

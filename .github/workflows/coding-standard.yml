@@ -9,15 +9,15 @@ on:
 jobs:
   coding-standard:
     name: PSR-12 coding standard
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Setup PHP 8.1
         uses: shivammathur/setup-php@v2
         with:
-          php-version: 8.1
+          php-version: 8.4
 
       - name: Install PHP code sniffer
         run: composer global require squizlabs/php_codesniffer

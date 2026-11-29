@@ -9,23 +9,18 @@
 
 ## Introduction
 
-Lumen Sanctum provides a featherweight authentication system for SPAs and simple APIs.
+Sanctum provides a featherweight authentication system for SPAs and simple APIs.
 
 ## Installation
 
-This package requires requires php >= 8.0 and lumen >= 9
+This package requires PHP >= 8.0 and Laravel >= 9 (Laravel 13 requires PHP >= 8.3).
 
 Step 1 - Install the package on your project
 ```
 composer require xaamin/sanctum
 ```
 
-Step 2 - Add the service provider in bootstrap/app.php
-```
-$app->register(
-    Laravel\Sanctum\SanctumServiceProvider::class
-);
-```
+Step 2 - The service provider is registered automatically through Laravel package discovery. If you have disabled discovery, add `Laravel\Sanctum\SanctumServiceProvider::class` to `bootstrap/providers.php` (Laravel 11+) or to the `providers` array in `config/app.php` (Laravel 9/10).
 
 Step 3 - Use `sanctum` as your driver for `api` guard in your `config/auth.php` file, copy the auth config file sample from [here](https://raw.githubusercontent.com/xaamin/sanctum/main/config/sanctum.php).
 ```
@@ -56,4 +51,4 @@ Please review [our security policy](https://github.com/xaamin/sanctum/security/p
 
 ## License
 
-Lumen Sanctum is open-sourced software licensed under the [MIT license](LICENSE.md).
+Sanctum is open-sourced software licensed under the [MIT license](LICENSE.md).

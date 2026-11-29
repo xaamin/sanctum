@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Laravel\Sanctum\Sanctum;
 use Laravel\Sanctum\HasApiTokens;
 use Orchestra\Testbench\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Database\Eloquent\Model;
 use Laravel\Sanctum\PersonalAccessToken;
@@ -282,6 +283,7 @@ class GuardTest extends TestCase
     /**
      * @dataProvider invalidTokenDataProvider
      */
+    #[DataProvider('invalidTokenDataProvider')]
     public function testAuthenticationWithTokenFailsIfTokenHasInvalidFormat($invalidToken)
     {
         $this->loadLaravelMigrations(['--database' => 'testbench']);
@@ -508,7 +510,7 @@ class GuardTest extends TestCase
         return [SanctumServiceProvider::class];
     }
 
-    public function invalidTokenDataProvider(): array
+    public static function invalidTokenDataProvider(): array
     {
         return [
             [''],

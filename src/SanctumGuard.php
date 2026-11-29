@@ -35,7 +35,7 @@ class SanctumGuard implements Guard
      * @param  UserProvider|null  $provider
      * @return void
      */
-    public function __construct(callable $guard, Request $request, UserProvider $provider = null)
+    public function __construct(callable $guard, Request $request, ?UserProvider $provider = null)
     {
         $this->guard = $guard;
         $this->request = $request;
